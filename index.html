@@ -910,10 +910,26 @@ function applyOfflineLanguage(code){
   if(window.refreshTimeDashboard) window.refreshTimeDashboard();
   if(window.refreshConverters) window.refreshConverters();
 }
+const LANGUAGE_STORAGE_KEY = 'timeRotationTheoryPreferredLanguage';
+function getSavedLanguage(){
+  try {
+    const saved = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    return saved && (saved === 'ar' || Boolean(window.OFFLINE_TRANSLATIONS[saved])) ? saved : 'ar';
+  } catch (error) {
+    return 'ar';
+  }
+}
 document.addEventListener('DOMContentLoaded',()=>{
  const picker=document.getElementById('language-select');
- if(picker){picker.addEventListener('change',()=>applyOfflineLanguage(picker.value));}
- applyOfflineLanguage('ar');
+ const savedLanguage = getSavedLanguage();
+ if(picker){
+   picker.addEventListener('change',()=>{
+     const selectedLanguage = picker.value;
+     applyOfflineLanguage(selectedLanguage);
+     try { window.localStorage.setItem(LANGUAGE_STORAGE_KEY, selectedLanguage); } catch (error) {}
+   });
+ }
+ applyOfflineLanguage(savedLanguage);
 });
 </script>
 <script>
