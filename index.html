@@ -811,6 +811,27 @@ for(const [code,translations] of Object.entries(closingParagraphTranslations)){
   closingParagraphKeys.forEach((key,index)=>{window.OFFLINE_TRANSLATIONS[code][key]=translations[index];});
 }
 
+// Translate the newly added Home navigation item in all 14 offline languages.
+const homeNavigationTranslations={
+ en:'Home',
+ fr:'Accueil',
+ es:'Página principal',
+ de:'Startseite',
+ zh:'首页',
+ hi:'मुख्य पृष्ठ',
+ ru:'Главная страница',
+ ja:'ホームページ',
+ it:'Pagina principale',
+ sv:'Startsida',
+ tr:'Ana sayfa',
+ pt:'Página inicial',
+ fa:'صفحهٔ اصلی',
+ ur:'صفحۂ آغاز'
+};
+for(const [code,label] of Object.entries(homeNavigationTranslations)){
+ if(window.OFFLINE_TRANSLATIONS[code]) window.OFFLINE_TRANSLATIONS[code]['الصفحة الرئيسية']=label;
+}
+
 // Alias full paragraph/heading text nodes to the corresponding bundled translations.
 const offlineAliases={
  '✦ استدارة الزمان':'استدارة الزمان',
@@ -882,6 +903,8 @@ function applyOfflineLanguage(code){
       el.textContent=translated;
     }
   });
+  const homeLogo=document.querySelector('nav .logo');
+  if(homeLogo) homeLogo.setAttribute('aria-label',window.tr('الصفحة الرئيسية'));
   if(code!=='ar') document.title=window.tr('نظرية استدارة الزمان | محمد بوحميدة');
   else document.title='نظرية استدارة الزمان | محمد بوحميدة';
   if(window.refreshTimeDashboard) window.refreshTimeDashboard();
